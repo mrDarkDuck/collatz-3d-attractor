@@ -176,6 +176,13 @@ Inverse-tree trajectory analysis yields the **Theorem of Microstate Phase Migrat
 
 Computational verification confirms an invariant frequency distribution (ergodic balance of the Haar measure): trajectories spend an asymptotic **$1/3$ ($33.3\%$)** of steps in each state, preventing isolated, non-trivial loops.
 
+### Addendum IX: The "Variable Unit $\varepsilon$" Method and Cycle Algebra ($3n + \varepsilon$)
+* **Files:** [`ADDENDUM_9_VARIABLE_EPSILON.md`](./ADDENDUM_9_VARIABLE_EPSILON.md) | [`ADDENDUM_9_VARIABLE_EPSILON_ru.md`](./ADDENDUM_9_VARIABLE_EPSILON_ru.md) | Script: [`epsilon_cycle_finder.py`](./epsilon_cycle_finder.py)
+* **Key Results:**
+  * Derived the symbolic trajectory expansion $n_t = \frac{3^t n_0 + \varepsilon \cdot C_t(1)}{2^{S_t}}$ and the closed-cycle equation $n_0 = \frac{\varepsilon \cdot C_t(1)}{2^{S_t} - 3^t}$.
+  * Demonstrated that matching $|\varepsilon|$ with resonant denominators $2^{S_t} - 3^t$ (e.g., $\varepsilon \in \lbrace 5, 7, 13, 23, 37, -1 \rbrace$) spawns primitive cycles of prescribed length, isolating $\varepsilon = +1$ as the unique unassisted attractor point.
+
+
 ### 🪞 Sign Calibration and Mirror Attractors
 
 To extend the model across the entire integer axis $\mathbb{Z}$, we calibrate the space via the sign function $\text{sgn}(n) = \frac{n}{|n|}$ for $n \neq 0$:
