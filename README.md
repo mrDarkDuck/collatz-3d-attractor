@@ -112,6 +112,10 @@ All project files are organized in the root directory for direct access to the t
 * 📑 [ADDENDUM_LYAPUNOV_EN.md](./ADDENDUM_LYAPUNOV_EN.md) & ⚙️ [simulator_lyapunov_en.py](./simulator_lyapunov_en.py) — Attractor stability via the Lyapunov function $V(n) = \log_2(n)$
 * 📑 [ADDENDUM_7_ND_LAYERS_en.md](./ADDENDUM_7_ND_LAYERS_en.md) ([RU](./ADDENDUM_7_ND_LAYERS_ru.md)) & ⚙️ [nd_layer_spectrum.py](./nd_layer_spectrum.py) — Phase-Space Quantization ($N_d$-Layers), $\Delta k$ spectrum, and Mersenne ascent limit
 * 📑 [ADDENDUM_8_MOD3_INVARIANT_en.md](./ADDENDUM_8_MOD3_INVARIANT_en.md) ([RU](./ADDENDUM_8_MOD3_INVARIANT_ru.md)) — Mod-3 Multiplicity Filter, Reverse-Tree Valve, and Phase Altitude Indicator
+* ⚙️ [growth_detector.py](growth_detector.py) — A priori growth signature analyzer predicting ascent streaks and $R_1(n)$ without simulation
+* 📑 [ADDENDUM_9_VARIABLE_EPSILON.md](ADDENDUM_9_VARIABLE_EPSILON.md) — The "Variable Unit ε" method and the algebra of closed cycles (3n + ε)
+* ⚙️ [epsilon_cycle_finder.py](epsilon_cycle_finder.py) — Primitive cycle hunter and algebraic verifier for generalized (3n + ε)/2^ν systems
+* ⚙️ [turbo_collatz_scanner.py](turbo_collatz_scanner.py) — Multiprocessing range verifier using a modulo-384 sieve (293.8M integers/sec throughput)
 
 ### Interactive Viewers, 3D Assets & Benchmarks
 * 🚀 [nautilus_3d_viewer_en.html](nautilus_3d_viewer_en.html) — **[LIVE DEMO]** Autonomous HTML5/Canvas 3D interactive viewer (English UI)
@@ -139,6 +143,11 @@ All project files are organized in the root directory for direct access to the t
 * **Key Results:**
   * Proved the **mod-3 exclusion invariant** ($x_k \not\equiv 0 \pmod 3$ for all $k \ge 1$) and classified inverse-tree fractional tails under $\frac{N - 1}{3}$ (`.0` active valve, `.33333...` alternating lock, `.66666...` permanent dead stem).
   * Established the **100% Local Peak Law in $2 \pmod 3$**: downward reversals cannot occur in $3m + 1$, providing a scale-independent two-phase altitude detector.
+### 3. The "Variable Unit ε" Method and Cycle Algebra (3n + ε)
+* **Documentation:** [ADDENDUM_9_VARIABLE_EPSILON.md](ADDENDUM_9_VARIABLE_EPSILON.md) | **Verification:** [epsilon_cycle_finder.py](epsilon_cycle_finder.py)
+* **Key Results:**
+  * Symbolic substitution `+1` $\to$ `+ε` reduces periodic orbit detection to the Diophantine equation `n_0 = (ε * C_t(1)) / (2^{S_t} - 3^t)`.
+  * Proved that matching `|ε|` with resonant denominators `2^{S_t} - 3^t` (`ε ∈ {5, 7, 13, 23, 37, -1}`) spawns primitive closed orbits of prescribed length, isolating the classical point `ε = +1` as the unique unassisted global attractor.
 
 ---
 
