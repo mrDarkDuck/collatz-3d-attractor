@@ -53,3 +53,17 @@ Computational verification (`epsilon_cycle_finder.py`) confirms the deterministi
 
 1. **Programmable Orbits for $|\varepsilon| > 1$:** The closed-form relation $n_0 = \frac{\varepsilon \cdot C_t(1)}{2^{S_t} - 3^t}$ acts as a cycle generator: selecting $\varepsilon = 2^S - 3^t$ guarantees the existence of a primitive cycle of exact odd length $t$.
 2. **Uniqueness of $\varepsilon = +1$:** Across the entire family of affine maps $3n + \varepsilon$ (excluding the mod-$3$ degenerate multiples $\varepsilon = 3k$), $\varepsilon = +1$ is the **sole parameter** that neither supplies an external factor to cancel positive denominators $2^{S_t} - 3^t$ nor inverts their sign. This absence of a resonant external key locks all positive trajectories into the single global basin of attraction at $1$.
+---
+
+## 5. Exhaustive Atlas of $3n + \varepsilon$ Systems for $\varepsilon \in [-499, +499]$
+
+A full parallel sweep across all $500$ odd parameters $\varepsilon \in [-499, +499]$ up to starting integers $n_0 \le 250\,000$ (`epsilon_cycle_atlas.py`, full output in [`epsilon_atlas_report.txt`](epsilon_atlas_report.txt)) identified **$896$ unique primitive cycles** and established a sharp asymmetry between the positive and negative half-axes:
+
+| Metric ($\varepsilon \in [-499, +499]$) | Negative Half-Axis ($\varepsilon < 0$) | Positive Half-Axis ($\varepsilon > 0$) | Structural Interpretation |
+| :--- | :---: | :---: | :--- |
+| **Systems with zero primitive cycles** (non-$3k$) | **$130$ of $167$** ($77.8\%$) | **Solely $1$ of $166$ ($\varepsilon = +1$)** | All $165$ systems with $\varepsilon \ge +5$ ($\not\equiv 0 \pmod 3$) spawn non-trivial cycles |
+| **Maximum independent orbits** | **$\varepsilon = -311$** ($136$ cycles) | **$\varepsilon = +499$** ($52$ cycles) | Resonant splitting into parallel families of closed rings |
+| **Record closed-orbit length** | **$\varepsilon = -113$** ($44$ steps) | **$\varepsilon = +439$** ($126$ steps, peak $128\,946\,539$) | Positive $+\varepsilon$ shifts sustain long-period high-altitude orbits |
+
+### Key Takeaway from the Atlas
+Across the entire positive half-axis, the absence of non-trivial closed orbits is a **unique singularity exclusive to the classical point $\varepsilon = +1$**: increasing the shift to any $\varepsilon \in \lbrace 5, 7, 11, 13, \dots, 499 \rbrace$ immediately breaks global convergence to $1$, generating between $1$ and $52$ closed rings (including capturing $1$ itself into a $96$-step orbit at $\varepsilon = +493$).
