@@ -81,3 +81,36 @@ To stress-test the model at extreme Diophantine resonance points (where $2^{S_t}
 
 ### Final Verdict
 Even an artificially engineered $2$-adic "Sturmian tightrope walker" programmed to balance on the $\log_2(3)$ threshold for hundreds of steps cannot outlive its finite $2$-adic memory $S_t$: once the initial power-of-two buffer is consumed (Addendum VIII), carry propagation shatters the Sturmian rhythm while the Diophantine rigidity of $2^{S_t} - 3^t$ forbids cycle closure.
+
+---
+
+## 7. Hidden Symmetries in Shifted Coordinates ($y = n + 1$) and $2 \leftrightarrow 3$ Duality
+
+A unified view across **Addendum VII–IX** reveals four structural symmetries linking local bitwise mechanics with global cycle algebra:
+
+### 1. Shifted Coordinates $y = n + 1$ ("Frictionless" Ascent Dynamics)
+Under the coordinate shift $y = n + 1$, the compressed Collatz map $\frac{3n+1}{2^\nu}$ assumes the canonical form:
+
+$$y_{t+1} = \frac{3y_t + (2^\nu - 2)}{2^\nu}$$
+
+* **During Ascent ($\nu = 1$):** the dissipative term $(2^1 - 2) = \mathbf{0}$ vanishes identically—in $y = n + 1$ coordinates, upward climbing is **pure frictionless scaling** $y_{t+1} = \frac{3}{2} y_t$ centered at the $2$-adic fixed point $n = -1$ ($y = 0$).
+* **During Descent ($\nu \ge 2$):** a positive "braking friction" $(2^\nu - 2) > 0$ switches on, breaking multiplicativity and forcing the orbit into a decay basin.
+
+### 2. Mirror Exchange $2 \leftrightarrow 3$ Between Corridor Entry and Apex
+For any $L$-step ascent corridor (Addendum VIII, Section 6.1), transitioning from the entry point to the pre-collapse apex exchanges the bases $2$ and $3$:
+* **Corridor Entry (Start):** $n_0 = 3 \cdot \mathbf{2^{L+1}} - 1$ ($y_0 = 3 \cdot 2^{L+1}$).
+* **Corridor Exit (Apex):** $n_{\text{peak}} = 2 \cdot \mathbf{3^{L+1}} - 1$ ($y_L = 2 \cdot 3^{L+1}$).
+* **Collapse Step:** $3(2 \cdot 3^{L+1} - 1) + 1 = \mathbf{2(3^{L+2} - 1)}$, subjecting every $L$-step streak to the exact same $3^{L+2} - 1$ divisibility law as pure Mersenne numbers.
+
+### 3. Logical `NOT` Gate at the Collision Point ($3^t + r_t$)
+At buffer exhaustion ($S_t = k$, Addendum VIII, Section 7), the modulo-$4$ switch acts on the intrinsic phase $r_t \pmod 4$ as a deterministic parity gate:
+* **Odd Collision Step ($t$ odd, $3^t \equiv 3 \pmod 4$):** preserves the trajectory phase of $r_t$ (sustaining ascent for $3 \pmod 4$ or deepening collapse for $1 \pmod 4$).
+* **Even Collision Step ($t$ even, $3^t \equiv 1 \pmod 4$):** acts as a **logical `NOT` inverter**, converting an ascending residue $3 \pmod 4$ into a collapsing one ($0 \pmod 4$) and rescuing a collapsing residue $1 \pmod 4$ into retention ($2 \pmod 4$).
+
+### 4. Fixed-Point Law for Unity ($\varepsilon = 2^S - 3$)
+Setting $t = 1, n_0 = 1$ in the closed-cycle equation (Section 2) yields the exact condition for $1$ to form a $1$-step fixed point ($1 \to 1$):
+
+$$\varepsilon = 2^S - 3 \implies \varepsilon \in \lbrace -1,\; 1,\; 5,\; 13,\; 29,\; 61,\; 125,\; 253,\; 509 \dots \rbrace$$
+
+analytically explaining the fixed-point orbits $[1 \to 1]$ observed in $3n - 1$, $3n + 1$, $3n + 13$, and $3n + 29$.
+
