@@ -14,10 +14,12 @@ $$3x + 1 = (2x + x) + 1 = (x \ll 1) + x + 1$$
 
 Shifting $x$ left by 1 bit ($x \ll 1$) guarantees that the least significant bit (LSB) of $$2x$$ is always `0`. Adding it to the original odd number $$x$$(whose LSB is always `1`) forces the temporary result to end in `1`. The addition of the final `+ 1` triggers a **bit carry wave** that sweeps from right to left (from lower to higher bits).
 
-### The Chaos Collapse Mechanism:
-1. If an odd number $$x$$ ends with a block of $$k$$ consecutive ones ($$\dots11_2$$ in binary), the operation $$(x \ll 1) + x + 1$$ deterministically converts this chaotic tail into a block of **at least $k+1$ trailing zeros**.
-2. The carry wave effectively "burns out" the tail entropy, forcefully printing a highly ordered even structure into the lower bits.
-3. This forces the number either deep into the green super-even framework $0a$ (compressing the trajectory instantly) or into the Blue Trap $0b$, which then fractally ejects it back to $0a$ (as proven in Addendum 1).
+### The Chaos Collapse Mechanism (corrected in v3.2):
+**[Correction]** An earlier version claimed that $k$ trailing ones produce *at least $k+1$ trailing zeros* in $3x+1$. That is false — counterexamples: $x=7 \to 22$, $x=127 \to 382$ (exactly one trailing zero each). The exact mechanics are:
+
+1. For $k \ge 2$ trailing ones ($x \equiv 2^k - 1 \pmod{2^k}$), write $x + 1 = 2^k m$ with $m$ odd. Then $3x + 1 = 3 \cdot 2^k m - 2 = 2\,(3 \cdot 2^{k-1} m - 1)$, and the parenthesized factor is **odd**, so $3x+1$ has **exactly one** trailing zero. (Only for $k = 1$ can the zero-run be longer, which is the classical "zebra" collapse $x = \frac{4^n-1}{3} \to 2^{2n}$.)
+2. The "avalanche" acts over a *sequence* of compressed steps: each ascent cycle $\frac{3x+1}{2}$ burns exactly one trailing one of the bit fuel, so a block of $k$ trailing ones sustains exactly $k-1$ ascent steps before the super-even collapse — the Mersenne Ascent Limit of Addendum VII §4.1.
+3. This is why sustained growth requires *pre-engineered* trailing ones, and why the ascent always terminates — but it is a per-cycle accounting, not a per-step "burning of $k+1$ zeros".
 
 ## 🏁 Summary
 A number cannot sustain an chaotic configuration to escape to infinity. Every odd state unleashes a bitwise avalanche that forcefully reformats its LSB structure and guarantees downstream compression. Exceptional trajectories cannot exist because the carry-wave avalanche is bound by deterministic bitwise operations across the entire infinite set of natural numbers. Verify this logic via `simulator_bit_avalanche_en.py`.

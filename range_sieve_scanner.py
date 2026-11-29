@@ -2,18 +2,29 @@ import time
 
 
 def scan_collatz_range(
-    start_n: int, end_n: int, early_stop: bool = False
+    start_n: int, end_n: int, early_stop: bool = False, filter_12m11: bool = False
 ) -> dict:
-    """Сканирует диапазон [start_n, end_n] по фильтру 12m + 11 (Addendum VIII).
+    """Сканирует диапазон [start_n, end_n].
 
-    Если early_stop=True, включает режим сплошной верификации:
-    останавливает расчёт сразу при падении curr < n (время остановки tau).
+    v3.2, честная терминология:
+    * filter_12m11=True — исследовательский фильтр семейства коридоров подъёма
+      12m + 11 (Addendum VIII §6). Это НЕ решето рекордов: класс 12m+11 не содержит
+      ни одного рекордсмена остановочного времени ниже 2e6
+      (3, 7, 27, 703, 10087, 35655, 270271, 362343, 381727, 626331, 1027431, 1126015).
+    * filter_12m11=False (по умолчанию) — перебор всех нечётных чисел.
+    * early_stop=True останавливает спуск при curr < n — это проверка падения
+      ниже стартового уровня (tau), а НЕ полная проверка до 1.
     """
     t0 = time.time()
 
-    # Выравниваем старт на первое число вида 12m + 11 >= start_n
-    rem = start_n % 12
-    first = start_n + ((11 - rem) % 12)
+    if filter_12m11:
+        # Выравниваем старт на первое число вида 12m + 11 >= start_n
+        rem = start_n % 12
+        first = start_n + ((11 - rem) % 12)
+        step = 12
+    else:
+        first = start_n if start_n % 2 == 1 else start_n + 1
+        step = 2
 
     checked_count = 0
     max_steps = 0
@@ -22,7 +33,7 @@ def scan_collatz_range(
     max_gain_n = 0
     max_peak_val = 0
 
-    for n in range(first, end_n + 1, 12):
+    for n in range(first, end_n + 1, step):
         checked_count += 1
         curr = n
         peak = n
@@ -58,12 +69,15 @@ def scan_collatz_range(
     return {
         "range": f"[{start_n:,} .. {end_n:,}]",
         "mode": (
-            "Верификация (до curr < n)"
+            "Ранний выход при curr < n (проверка падения ниже старта, НЕ полная проверка до 1)"
             if early_stop
             else "Полный прогон (до 1)"
         ),
+        "filter": (
+            "12m+11 (коридоры подъёма, НЕ решето рекордов)" if filter_12m11 else "все нечётные"
+        ),
         "total_integers": total_span,
-        "tested_12m_11": checked_count,
+        "tested": checked_count,
         "skipped_percent": round(100 * (1 - checked_count / max(1, total_span)), 2),
         "elapsed_sec": elapsed,
         "record_steps_n": max_steps_n,
@@ -75,15 +89,22 @@ def scan_collatz_range(
 
 
 if __name__ == "__main__":
-    # 1. Полный прогон до 1 000 000 с поиском рекордов
+    # 1. Полный прогон по ВСЕМ нечётным до 1 000 000 с поиском рекордов.
+    #    v3.2: раньше по умолчанию сканировался только класс 12m+11, через который
+    #    не проходит ни один рекордсмен остановочного времени (3, 7, 27, 703, ...).
     res_1m = scan_collatz_range(1, 1_000_000, early_stop=False)
-    print("Скан 1 .. 1 000 000:", res_1m)
+    print("Скан всех нечётных 1 .. 1 000 000:", res_1m)
 
-    # 2. Сверхбыстрая сплошная верификация 10 000 000 чисел с ранним выходом
+    # 2. Исследовательский срез семейства коридоров 12m+11 (Addendum VIII §6).
+    res_11 = scan_collatz_range(1, 1_000_000, early_stop=False, filter_12m11=True)
+    print("Коридоры 12m+11 (исследование семейства):", res_11)
+
+    # 3. Быстрая проверка падения ниже старта для всех нечётных до 10 000 000
+    #    (это НЕ полная верификация до 1).
     res_10m = scan_collatz_range(1, 10_000_000, early_stop=True)
-    print("Верификация 1 .. 10 000 000:", res_10m)
+    print("Ранний выход (curr < n), 1 .. 10 000 000:", res_10m)
 
-    # 3. Оконный срез в районе 10^15 (квадриллион)
+    # 4. Оконный срез в районе 10^15 (квадриллион)
     base = 10**15
     res_quad = scan_collatz_range(base, base + 1_000_000, early_stop=False)
     print("Окно в квадриллионе:", res_quad)

@@ -12,17 +12,17 @@ Because the Collatz operator permits local spikes during odd steps, a simple ste
 We define the system's energy function as its binary scale (entropy capacity):
 $$V(n) = \log_2(n)$$
 
-## 🌀 Proof of Energy Dissipation in the Blue Tornado Vortex
-Let a number $$n$$ enter the semi-even Y-axis $$0b$$ ($$4k+2$$). In accordance with the Fractal Immersion Theorem, after $$d$$ tornado loops, the Trap deterministically ejects the number onto the green super-even compression framework $$0a$$, where it undergoes division by the maximum available power of two $$2^{2m}$$ ($$m \ge 1$$).
-
-Algebraic evaluation of the energy at the vortex input ($$V(n_{\text{input}})$$) versus the framework output ($$V(n_{\text{output}})$$) for the foundational $$8m+2$$ family yields:
+## 🌀 Where the Lyapunov Inequality Actually Holds
+For the depth-$$d=1$$ family ($$8m+2$$, half of all $$0b$$ numbers), the macro-step exit is
 $$n_{\text{output}} = \frac{3 \cdot \frac{8m+2}{2} + 1}{4} = \frac{12m+4}{4} = 3m+1$$
 
 Comparing logarithmic potentials:
 $$V(n_{\text{output}}) = \log_2(3m+1) < \log_2(8m+2) = V(n_{\text{input}}) \quad \forall m \ge 1$$
 
-## 🏁 Summary
-Because for any fractal immersion depth $$d$$ within the blue vortex, the final exit coordinate is strictly smaller than the input value, the Lyapunov inequality $$V(n_{\text{output}}) < V(n_{\text{input}})$$ holds true across the infinite set of natural numbers. The Nautilus attractor possesses strict asymptotic stability, legitimizing terms like "gravity" and "vortex compression". Verify via `simulator_lyapunov_en.py`.
+## ⚠️ Correction (v3.2): the inequality does NOT extend to all immersion depths
+The previous text extended the inequality to *every* fractal immersion depth $$d$$. That generalization is false: for $$d \ge 2$$ the exit can exceed the entry. Counterexamples (verified, and reproduced by `simulator_lyapunov_en.py` itself): $$62 \to \dots \to 121$$, $$94 \to \dots \to 121$$, $$254 \to \dots \to 1093$$; the failing classes include $$n \equiv 30$$ and $$n \equiv 62 \pmod{64}$$, and for $$0b$$ numbers below $$10^5$$ about **9.67%** end their first green framework *above* the entry point.
+
+Therefore $$V(n) = \log_2(n)$$ is **not** a per-macro-step Lyapunov function for the full system, and words like "gravity" or "vortex compression" remain statistical metaphors: what holds is the *expected* negative drift per compressed cycle ($\log_2 3 - 2 \approx -0.415$ bits), a statement about averages. A genuine monotone invariant for every trajectory is not known — that is part of the open problem.
 <script>
 MathJax = {
   tex: {

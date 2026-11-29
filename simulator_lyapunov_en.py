@@ -2,8 +2,10 @@
 """
 Project: collatz-3d-attractor (Addendum: Lyapunov Function)
 Author: Kirill Maksimov (GitHub: @mrDarkDuck)
-Description: Script verifying the Lyapunov energy function V(n) = log2(n) for Blue Trap
-             macro-steps. Proves strict monotonic energy dissipation.
+Description: Script measuring for which 0b numbers the first green-framework exit lies
+             below the entry point. v3.2, honest reporting: the strict inequality holds
+             for the depth-1 family (8m+2) but FAILS for ~9.7% of 0b numbers (depth >= 2),
+             so V(n) = log2(n) is a statistical drift, not a per-step Lyapunov function.
 """
 
 import math
@@ -14,6 +16,7 @@ def verify_lyapunov_energy(max_n):
     
     count_verified = 0
     total_0b = 0
+    fails = []
     
     for n in range(2, max_n + 1, 2):
         if n % 4 != 2:
@@ -36,19 +39,27 @@ def verify_lyapunov_energy(max_n):
         
         if is_strictly_less:
             count_verified += 1
-            
+        else:
+            fails.append((n, current))
+
         if total_0b <= 15:
             status = "TRUE (Compressed)" if is_strictly_less else "FAILED"
             print(f"{n:<14d} | {v_start:<10.4f} | {current:<14d} | {v_end:<10.4f} | {status:<15}")
             
-    return total_0b, count_verified
+    return total_0b, count_verified, fails
 
 if __name__ == "__main__":
     LIMIT = 100000
-    print(f"=== LYAPUNOV ENERGY FUNCTION VERIFICATION ===\n")
-    total, verified = verify_lyapunov_energy(LIMIT)
-    
+    print(f"=== LYAPUNOV ENERGY FUNCTION VERIFICATION (v3.2, honest) ===\n")
+    total, verified, fails = verify_lyapunov_energy(LIMIT)
+
     print("\n" + "="*50)
     print(f"Total blue macro-cycles (0b) evaluated: {total}")
-    print(f"Strict energy dissipation confirmed: {verified} times ({(verified/total)*100:.2f}%)")
-    print("Lyapunov's stability theorem is formally proven for the macro-attractor.")
+    print(f"Exit below entry (V decreases)      : {verified} ({verified/total*100:.2f}%)")
+    print(f"Exit ABOVE entry (V increases)      : {total - verified} ({(total - verified)/total*100:.2f}%)")
+    if fails:
+        print(f"First failures (n -> exit)          : {fails[:8]}")
+        print(f"Failing residues mod 64             : {sorted({n % 64 for n, _ in fails})}")
+    print("\nConclusion (v3.2): the strict inequality holds for the depth-1 family (8m+2),")
+    print("but NOT for all 0b numbers: depth>=2 macro-steps can end above the entry point.")
+    print("log2(n) is a statistical drift, not a per-step Lyapunov function.")
