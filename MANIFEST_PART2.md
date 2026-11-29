@@ -80,7 +80,9 @@ For a rogue number to form a stable, alternative closed loop anywhere on the upp
 To achieve this, a number would need to maintain a continuous, unhindered growth streak, avoiding the `0a` dissipation rails. This requires its binary mask to remain perfectly aligned as \\( n \pmod{2^{2m}} \\).
 
 ### The Bit Friction Law
-Our deep-bit simulation shows that the **Bit Blender** makes this alignment impossible. Even when feeding the system a "Hyper-Fuel Monster" composed of 500 consecutive binary ones ($$2^{500}-1$$), the $$+1$$ operator scrambles the low-order bits so violently that the maximum streak of avoiding the `0a` rails is **strictly capped at 2 steps**.
+**[Corrected in v3.2]** An earlier version claimed that a "Hyper-Fuel Monster" of 500 consecutive binary ones ($$2^{500}-1$$) avoids the `0a` rails for at most 2 steps. Independent recomputation disproved this: $2^{500}-1$ performs **500 consecutive growth steps** (999 unaccelerated steps) before its first super-even state, growing by a factor of $\approx 1.1 \times 10^{88}$ along the way. What *is* capped is the **bit fuel**: the trailing block of $L+1$ consecutive ones sustains exactly $L$ ascent cycles and then collapses — the Mersenne Ascent Limit, correctly described in Addendum VII §4.1 (this section originally contradicted it).
+
+Consequently, the geometric "2.61 steps per orbit" argument below is **not** a valid loop-exclusion proof (a trajectory is not required to complete a rotation of the visualization to form a cycle). The exclusion of non-trivial cycles remains an open problem; see ADDENDUM_LOOPS and its limitations.
 
 Because the maximum growth streak (2 steps) is shorter than the phase-matching length required to complete a spatial виток ($$2.61$$ steps) without losing altitude, **the trajectory inevitably experiences a drop in radius before it can ever loop back onto itself**. 
 

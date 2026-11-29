@@ -18,14 +18,18 @@ $$\lim_{N \to \infty} P(1) = \lim_{N \to \infty} P(0a) = \lim_{N \to \infty} P(0
 
 Empirical verification over the first 200,000 integers demonstrates that frequency deviations from the $$1/3$$ baseline decay to negligible values ($$\Delta < 0.0009$$). This proves that the negative entropy drift $$\Delta = \ln(3/4) < 0$$ is a fundamental global invariant of the system rather than a localized average.
 
-## 🌀 Confluence Density into the $$20 \to 10 \to 5$$ Channel
-The powerful suction of the 3D Nautilus attractor is verified by calculating the distribution density of convergence points. The density of the set of numbers $$C_N$$ passing through the critical $$20 \to 10 \to 5$$ node is defined as:
-$$D = \lim_{N \to \infty} \frac{|C_N|}{N} = 1.0000 \quad (100\%)$$
+## 🌀 Confluence into the $$20 \to 10 \to 5$$ Channel (corrected in v3.2)
+An earlier version asserted a confluence density $$D = \lim_{N \to \infty} \frac{|C_N|}{N} = 1.0000 \;(100\%)$$. That figure was an artifact of the verification script: the counted set $$\{20, 10, 5, 16, 8, 4, 2, 1\}$$ contains the terminal loop itself, so *any* converging trajectory is counted regardless of whether it passes through node 20 (e.g. $$21 \to 64 \to 32 \to 16 \to 8 \to 4 \to 2 \to 1$$ never visits 20).
 
-The main channel behaves as a topological sink (the core of the attractor). Any trajectory whipped by the semi-even Y-axis ($$0b$$) into the tornado loses binary scale due to the rigid $$1/3$$ state distribution invariant and is deterministically dragged into this sink. The $$20 \to 10 \to 5$$ pipeline is entirely global; it is the sole thermodynamic exit from the fractal shell.
+The honest measurements are:
+* **93.86%** of numbers below 10,000 (and **93.7%** below 200,000) pass through node 20;
+* **99.96%** below 10,000 pass through node 16 (all except 1, 2, 4, 8);
+* the value $$D = 1$$ — *every* trajectory captured by the pipeline — is essentially the Collatz conjecture itself and is **not proven**.
+
+The main channel is a well-measured empirical hub, not a proven global sink.
 
 ## 🏁 Summary
-Statistical convergence is verified both theoretically (via the Haar measure on 2-adic rings) and empirically (via `simulator_convergence_en.py`). Local anomalies cannot exist because the confluence density is exactly 1.
+The $$1{:}1{:}1$$ statistical balance is verified both by the corrected residue-class model (THEORY_ERGODICITY_PART3, §4) and empirically (via `simulator_convergence_en.py`). Local anomalies cannot be excluded by these statistics alone; that remains the open part of the problem.
 <script>
 MathJax = {
   tex: {

@@ -47,7 +47,7 @@ By mapping the state transition graph backwards in time (up the tree of ancestor
 
 * **Z-Axis (Height):** Fixes discrete time (algorithm steps). The forward trajectory is always directed from top to bottom.
 * **X–Z Plane:** Forms a rigid outer shell framework created by green super-even rails (`0a`).
-* **Y-Axis (Depth):** Activated exclusively by blue semi-even nodes (`0b`). Semi-evenness breaks the flat graph, forcing the trajectory to perform a deterministic "dive inward", spinning the system into a volumetric 3D tornado. The number of loops is quantized by the Fibonacci sequence.
+* **Y-Axis (Depth):** Activated exclusively by blue semi-even nodes (`0b`). Semi-evenness breaks the flat graph, forcing the trajectory to perform a deterministic "dive inward", spinning the system into a volumetric 3D tornado. The number of consecutive loops follows a geometric law: depth $d$ occurs with frequency $1/2^d$ (see [ADDENDUM_BLUE_TRAP_EN.md](ADDENDUM_BLUE_TRAP_EN.md)). *(v3.2: an earlier version credited the "Fibonacci sequence" here — that was incorrect.)*
 
 ---
 
@@ -58,11 +58,9 @@ Any semi-even number is written as $4k + 2$. Expanding the accelerated Collatz s
 
 $$\frac{4k + 2}{2} = 2k + 1 \text{ (Odd '1')} \longrightarrow 3(2k + 1) + 1 = 6k + 3 + 1 = \mathbf{6k + 4}$$
 
-Factoring out $4$:
+**Corrected conclusion (v3.2).** The factorization yields a multiple of $4$ only when $k$ is **even** ($k = 2m$: then $6k+4 = 4(3m+1) \equiv 0 \pmod 4$ — the green wall `0a`). When $k$ is **odd**, $6k+4 = 2(3k+2) \equiv 2 \pmod 4$ and the number is semi-even **again**. An earlier version of this section claimed that `0b` *always* lands on `0a` in a single loop; that is false — counterexamples: $6 \to 3 \to 10$, $14 \to 7 \to 22$, $22 \to 11 \to 34$.
 
-$$6k + 4 = 4 \cdot \left(\frac{3}{2}k + 1\right) \quad (\text{for even } k = 2m, \text{ this yields } 4(3m + 1))$$
-
-This algebraically proves that a semi-even node on the next step **always crashes into the green wall of super-evenness `0a`**. There is a mandatory spatial turn: **`0b` $\to$ `1` $\to$ `0a`**.
+The correct law is a fractal cascade: a semi-even number $n \equiv 2^{d+1} - 2 \pmod{2^{d+2}}$ performs exactly $d$ blue loops (`0b → 1 → 0b → …`) before reaching `0a`, and depth $d$ occurs with frequency $1/2^d$ ($50\%, 25\%, 12.5\% \dots$). This is stated and verified (zero violations up to $4 \times 10^5$) in [ADDENDUM_BLUE_TRAP_EN.md](ADDENDUM_BLUE_TRAP_EN.md).
 
 ---
 
@@ -115,7 +113,7 @@ All project files are organized in the root directory for direct access to the t
 * ⚙️ [growth_detector.py](growth_detector.py) — A priori growth signature analyzer predicting ascent streaks and $R_1(n)$ without simulation
 * 📑 [ADDENDUM_9_VARIABLE_EPSILON.md](ADDENDUM_9_VARIABLE_EPSILON.md) — The "Variable Unit ε" method and the algebra of closed cycles (3n + ε)
 * ⚙️ [epsilon_cycle_finder.py](epsilon_cycle_finder.py) — Primitive cycle hunter and algebraic verifier for generalized (3n + ε)/2^ν systems
-* ⚙️ [turbo_collatz_scanner.py](turbo_collatz_scanner.py) — Multiprocessing range verifier using a modulo-384 sieve (293.8M integers/sec throughput)
+* ⚙️ [turbo_collatz_scanner.py](turbo_collatz_scanner.py) — Multiprocessing range scanner with an **exact bounded-horizon residue sieve**: survivor classes are computed from first principles (drop-within-$d$ steps is decided by $n \bmod 2^{\lceil d\log_2 3\rceil + 1}$), so nothing with a stopping time above the horizon is skipped. *(v3.2 replaces the earlier modulo-384 filter, which missed 27, 31, 47, 63, 127 and other record trajectories; the advertised "293.8M/sec" counted sieved-out numbers, not tested ones.)*
 
 ### Interactive Viewers, 3D Assets & Benchmarks
 * 🚀 [nautilus_3d_viewer_en.html](nautilus_3d_viewer_en.html) — **[LIVE DEMO]** Autonomous HTML5/Canvas 3D interactive viewer (English UI)
@@ -124,7 +122,7 @@ All project files are organized in the root directory for direct access to the t
 * 🖼️ [collatz_tornado.png](collatz_tornado.png) — Attractor render visualization
 * ⚙️ [simulator.py](simulator.py) — Python engine computing global retention coefficient and statistics (EN)
 * 📑 [BENCHMARK_1M_DIGITS_en.md](BENCHMARK_1M_DIGITS_en.md) — Benchmark test report for $1\,000\,000$-digit integers
-* ⚙️ [cryptosiphon_v1_en.py](cryptosiphon_v1_en.py) — Asymmetric cipher engine prototype
+* ⚙️ [cryptosiphon_v1_en.py](cryptosiphon_v1_en.py) — Educational reversible-scrambling toy ("Topological Siphon"): a Collatz-walk permutation whose "private key" is the parity-step log. *(v3.2: not asymmetric encryption in any cryptographic sense — rebranded honestly.)*
 
 ---
 
@@ -153,7 +151,7 @@ All project files are organized in the root directory for direct access to the t
 
 ## 💻 Applied Prototype: "Topological Siphon" Cryptosystem (v1.0)
 
-The script [`cryptosiphon_v1_en.py`](cryptosiphon_v1_en.py) implements an asymmetric encryption prototype based on the global avalanche operator $T_{\text{global}}(n) = 3n + \text{sgn}(n)$.
+The script [`cryptosiphon_v1_en.py`](cryptosiphon_v1_en.py) implements an educational reversible-scrambling prototype based on the global avalanche operator $T_{\text{global}}(n) = 3n + \text{sgn}(n)$. *(v3.2: it is a symmetric-style permutation — the "private key" is just the parity-step log of the walk — and offers no cryptographic security; kept as a curiosity and visualization aid.)*
 
 ### Execution Instructions
 To test the cipher engine, run:
@@ -164,11 +162,13 @@ The script converts the plaintext string into a high-magnitude spatial Z-coordin
 
 ---
 
-## 🏁 Final Project Closure Manifesto (v3.0.0 – v3.1.0)
+## 🏁 Project Status & History (v3.0.0 – v3.2.0)
 
-> **Project Status: COMPLETED AND ARCHIVED (v3.1.0)**
+> **Project Status: CORRECTED EDITION (v3.2.0)** — an empirical/educational model, *not* a proof of the Collatz conjecture. See [CORRECTIONS_v3.2.md](CORRECTIONS_v3.2.md) for the full list of statements corrected after an independent audit.
 
-During the intensive analytical sprints of 2026, the 3D Nautilus Attractor model evolved from an intuitive geometric heuristic into a structured discrete dynamical framework—integrating 2-adic Y-axis loop quantization, strict algebraic isomorphism, the Lyapunov stability function $V(n) = \log_2(n)$, $N_d$-layer scale invariance, and mod-3 phase filtering.
+**What v3.2 changed.** Several strong claims of v3.0–v3.1 ("analytical proof of convergence", "absolute lifespan limit", "capture within 8 steps", "`0b` always → `0a`", the Stage 3 transition matrix) did not survive verification and have been reworded or retracted. The empirical data, the visualization, and the verified lemmas remain. The honest state of the art: the drift model predicts the *mean* behavior ($\approx 7.23 \log_2 n$ steps) in excellent agreement with simulation, but global convergence for every starting number remains an open problem — see T. Tao (2019) for the strongest known rigorous result.
+
+During the analytical sprints of 2026, the 3D Nautilus Attractor model evolved from an intuitive geometric heuristic into a structured empirical framework — 2-adic Y-axis loop quantization, a residue-class Markov model, $N_d$-layer scale invariance, and mod-3 phase filtering.
 
 ### 🌀 The Matryoshka of Funnels and Phase Migration Theorem
 
@@ -183,7 +183,7 @@ Inverse-tree trajectory analysis yields the **Theorem of Microstate Phase Migrat
 2. **Phase `0b` — Semi-Even Sluices:** $n \equiv 2 \pmod 4$ (bits `...10`).
 3. **Phase `0a` — Multiple-Even Drain:** $n \equiv 0 \pmod 4$ (bits `...00`).
 
-Computational verification confirms an invariant frequency distribution (ergodic balance of the Haar measure): trajectories spend an asymptotic **$1/3$ ($33.3\%$)** of steps in each state, preventing isolated, non-trivial loops.
+Computational verification confirms an invariant frequency distribution: trajectories spend an asymptotic **$1/3$ ($33.3\%$)** of steps in each state. *(v3.2: this statistical balance does **not** prevent isolated non-trivial loops — the mirror system $3n-1$ has the same $1/3,1/3,1/3$ balance yet contains the cycle $5 \to 14 \to 7 \to 20 \to 10 \to 5$.)*
 
 ### Addendum IX: The "Variable Unit $\varepsilon$" Method and Cycle Algebra ($3n + \varepsilon$)
 * **Files:** [`ADDENDUM_9_VARIABLE_EPSILON.md`](./ADDENDUM_9_VARIABLE_EPSILON.md) | [`ADDENDUM_9_VARIABLE_EPSILON_ru.md`](./ADDENDUM_9_VARIABLE_EPSILON_ru.md) | Script: [`epsilon_cycle_finder.py`](./epsilon_cycle_finder.py)
@@ -218,6 +218,15 @@ In our final iterations, the concept of **"The Nautilus as an Apex Predator"**�
 
 ---
 *Thank you to everyone who supported this sprint. Ahead lies the deep cosmos of digital physics.*
+
+## 📚 References & Prior Art
+This model operates in a well-studied field; the following classical results overlap with (and ground) several addenda of this repository:
+
+* R. Terras (1976), *A stopping time problem on the positive integers*; C. J. Everett (1977) — parity vectors of the Collatz map (the "ternary grammar" of this project).
+* J. C. Lagarias (1985), *The $3x+1$ problem and its generalizations* — the 2-adic viewpoint and the $3n+\varepsilon$ cycle algebra used in Addendum IX.
+* J. C. Lagarias (2010), *The $3x+1$ problem: An overview* — the standard survey; the $\times 3/4$ average contraction (the "Maksimov Constant" $\approx 0.9086$/step here) is the classical drift heuristic.
+* T. Tao (2019), *Almost all orbits of the Collatz map attain almost bounded values* — the strongest rigorous result to date; the correct benchmark for any "1:1:1 / Haar measure" argument.
+* The "bit fuel" ascent of Mersenne numbers $2^m - 1$ (Addendum VII §4.1) is classical folklore.
 
 ## 📄 License
 This project is distributed under the open **MIT License**. You are free to use, modify, and develop this geometric model.

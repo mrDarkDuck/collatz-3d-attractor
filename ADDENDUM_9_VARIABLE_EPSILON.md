@@ -76,7 +76,7 @@ To stress-test the model at extreme Diophantine resonance points (where $2^{S_t}
 
 | Convergent ($S_t / t$) | Bit Cancellation in $D = 2^{S_t} - 3^t$ | Adversarial Trajectory Behavior on $[0, t]$ | Post-Buffer Collapse ($t' > t$) |
 | :--- | :---: | :--- | :--- |
-| **$\frac{65}{41}$** ($65$-bit) | $6.5$ bits of $65$ | $n_0 = 36\,057\,056\,445\,775\,749\,235$ maintains neutral drift for $41$ consecutive steps ($\text{peak}/n_0 = 1.24\times$) | Buffer $2^{65}$ exhausts at step $41$; full collapse to $1$ within $343$ compressed steps |
+| **$\frac{65}{41}$** ($65$-bit) | full $2^{65}$ buffer covers the $41$-step schedule | $n_0 = 336\,973\,935\,266\,980\,513$ *(corrected in v3.2 — the previously quoted integer does not have the stated properties)* maintains neutral drift for $41$ consecutive steps ($\Sigma\nu = 65$ exactly, $\text{peak}/n_0 = 1.00\times$) | Collapse to $1$ within $201$ compressed steps *(previously quoted as $343$)* |
 | **$\frac{485}{306}$** ($485$-bit) | $9.8$ bits of $485$ | $146$-digit integer holds $485/306 = 1.584967$ balance across $306$ steps ($\Delta \approx -0.0005\%$) | Once $2^{485}$ burns out, the bit thermostat restores negative drift; full collapse to $1$ in $2\,465$ steps |
 
 ### Final Verdict
