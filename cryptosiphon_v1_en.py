@@ -1,3 +1,10 @@
+"""Topological Siphon v1.0 — educational reversible permutation (NOT a cipher).
+
+v3.2 disclaimer: this module walks an integer through a fixed number of Collatz steps and
+records the parity sequence of the walk. Decoding needs that sequence, which is a
+deterministic function of the plaintext itself — so there is no key pair, no trapdoor and no
+security claim of any kind. It is kept as a curiosity and a visualization aid only.
+"""
 import sys
 
 # Remove Python's limit on integer string conversion for arbitrary-precision math

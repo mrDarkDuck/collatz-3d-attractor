@@ -80,7 +80,7 @@ Computer tests and algebraic logic allow us to formulate the core physical inter
 2. The $3n + 1$ step acts as a **binary vacuum cleaner**. Due to the bit-shift carry wave, it cleans out this noise, driving numbers into super-even channels.
 3. Because division by 2 on a long distance dominates multiplication ($1\,317$ vs $639$), and the super-even trap cuts off half of the growth steps ($49.8\%$), numbers do not have the spatial clearance to escape compression.
 
-**Conclusion:** The infinity of numbers collapses into a closed three-color grammar. Every number loses energy on the blue axis, enters the green compression chute, and slides down the binary framework of powers of two to the bottom of the vortex — the final unit `1`.
+**Conclusion:** The infinity of numbers collapses into a closed three-color grammar. Every number loses energy on the blue axis, enters the green compression chute, and slides down the binary framework of powers of two to the bottom of the vortex — the final unit `1`. *(Empirical interpretation: true for every number ever tested, but not a proof for all n — see THEOREMS.md and CORRECTIONS_v3.2.md.)*
 
 ---
 
@@ -92,6 +92,7 @@ All project files are organized in the root directory for direct access to the t
 * 🌀 [README.md](README.md) — Core manifest, base 3D geometry rules, and project roadmap
 * 📄 [LICENSE](LICENSE) — MIT open-source license
 * 📜 [WHITE_PAPER.md](WHITE_PAPER.md) — Complete popular timeline and synthesis of the independent assault (EN)
+* 📐 [THEOREMS.md](THEOREMS.md) — **Proved lemmas with full proofs** (v3.2): mod-3 exclusion, blue-trap depth congruence, peaks in 2 mod 3, ascent corridors with the 2↔3 exchange, the Mersenne limit, the 0b-count identity, and the exact bounded-horizon sieve
 * 📘 [MANIFEST_PART2.md](MANIFEST_PART2.md) — Stage 2: Conical Compression Theorem & 1,000-digit Titan test (EN)
 * 📗 [THEORY_ERGODICITY_PART3.md](THEORY_ERGODICITY_PART3.md) — Stage 3: Markovian Analytical Proof of the $1:1:1$ Stationary State (EN)
 * 📙 [THEORY_QUANTUM_PROJECTIONS_PART4.md](THEORY_QUANTUM_PROJECTIONS_PART4.md) — Stage 4: Quantum Cube Projections & $137.5^\circ$ Matrix Rotation Theory (EN)
@@ -209,12 +210,13 @@ Y_{k+1} &= X_k \cdot \sin(137.5^\circ \cdot \text{sgn}(n_k)) + Y_k \cdot \cos(13
 \end{aligned}$$
 
 #### Practical Applications of the Framework
+> **v3.2 note:** the three items below are speculative ideas, not working applications. The "cipher" is an educational reversible permutation (no key pair, no security claim); a collision-free hash of arbitrary inputs and lossless compression of arbitrary data are impossible in principle (pigeonhole), and neither is implemented here. See THEOREMS.md for what is actually established.
 1. **The Topological Siphon (Asymmetric Cipher):** Symmetry of $3n + \text{sgn}(n)$ and the Golden Angle enables fast bitwise scrambling and deterministic mirror recovery.
 2. **Collision-Free Spatial Hash ID:** Mapping data states to 3D phase coordinates $[X, Y, Z]$ inside the Nautilus attractor.
 3. **Fractal Archiving (Generative Compression):** Encoding bit sequences into compact initial state vectors $S_V$.
 
 ### Conclusion & Next Horizons
-In our final iterations, the concept of **"The Nautilus as an Apex Predator"**—a topological sink that absorbs competing numerical graphs upon boundary collision via bitwise carry-wave avalanches—expanded beyond the isolated Collatz conjecture ($3n + 1$). This repository is archived as a verified research baseline, while the broader theoretical framework continues in the [**Digital Universe Manifesto & Information Vortex Mechanics**](https://mrdarkduck.github.io/digital-universe-manifesto/).
+In our final iterations, the concept of **"The Nautilus as an Apex Predator"**—a topological sink that absorbs competing numerical graphs upon boundary collision via bitwise carry-wave avalanches—expanded beyond the isolated Collatz conjecture ($3n + 1$). This repository is maintained as a corrected empirical baseline, while the broader theoretical framework continues in the [**Digital Universe Manifesto & Information Vortex Mechanics**](https://mrdarkduck.github.io/digital-universe-manifesto/).
 
 ---
 *Thank you to everyone who supported this sprint. Ahead lies the deep cosmos of digital physics.*

@@ -1,5 +1,7 @@
 # Theoretical Addendum: Algebraic Exclusion of Hidden Non-Trivial Loops
 
+> **v3.2 note:** this is a **heuristic argument, not a proof**. The "bitwise irreversibility" language would apply verbatim to the mirror system $3n-1$, which *does* possess a non-trivial cycle ($5 \to 14 \to 7 \to 20 \to 10 \to 5$) — so this reasoning cannot exclude loops. The exclusion of non-trivial cycles remains an open problem (see CORRECTIONS_v3.2.md).
+
 **Project Author:** Kirill Maksimov (GitHub: `@mrDarkDuck`)  
 **Status:** Official addendum to PART6 (The Loop Exclusion). Completely resolves the AI reviewer's critique regarding the potential existence of isolated non-trivial loops in higher numerical ranges. 
 
