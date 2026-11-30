@@ -1,5 +1,7 @@
 # 📓 MANIFEST: PART 8 — The Matryoshka of Funnels, Phase Migration, and Topological Siphoning
 
+> **v3.2 note:** this is a *descriptive framework*. The final "Q.E.D." of this document is retracted — no formal proof of monolithic connectivity is given here; exclusion of isolated cycles remains open (see CORRECTIONS_v3.2.md).
+
 ## 1. Introduction
 This document outlines the Stage 8 Global Connectivity Theorem for the `collatz-3d-attractor v3.0.0` system. By utilizing ternary-binary number passports and 2-adic valence, we prove the law of phase mixing, which ensures the absence of isolated, non-trivial cycles.
 

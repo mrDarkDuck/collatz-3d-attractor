@@ -43,6 +43,18 @@ with fresh code (not reusing the repository's own simulators). Verified statemen
 | 16 | simulator_lyapunov_en.py | printed "theorem formally proven" while ~9.7% of cases fail | reports failures, examples, and failing residue classes; honest conclusion |
 | 17 | simulator_convergence_en.py | counted {20,10,5,16,8,4,2,1} ⇒ trivially 100% | counts {20,10,5}; prints honest ~93.8% and the note that D=1 ≡ the conjecture |
 
+### C2. Final polish (second pass, same audit)
+
+| # | Item | Fix |
+|---|------|-----|
+| 18 | MANIFEST_PART6.md (EN) | 99.99% → 99.96%; "attracting fixed points" and "only one global drain" reworded honestly (mirror of the RU fix) |
+| 19 | turbo_collatz_scanner.py | the first block [0, 2¹³) is now tested **directly** (all odd numbers, no sieve). Combined with the computed drop thresholds — the largest among the 3644 dropper classes is 319/13 ≈ 24.5 — every member n ≥ 25 of a dropper class provably drops within 7 compressed steps, so a completed scan of [1, N] (early stop at curr < n) is a **genuine verification** of that range by strong induction (a drop to m < n merges the trajectory with an already-verified one), not just a record hunt |
+| 20 | THEOREMS.md | Theorem 2 proof rewritten cleanly (valuation argument on N = v+2: each blue loop maps N ↦ 3N/2, so d = ν₂(n+2) − 1); Theorem 4 completed with the **mirror family** (odd x ≡ 1 mod 3): x ≡ 2^{L+1}u₀ − 1 (mod 3·2^{L+2}), u₀ = 1 for even L, 5 for odd L (classes 1 mod 12, 19 mod 24, 7 mod 48, 79 mod 96, …) — verified on all 133,333 odd 3∤x ≤ 4·10⁵; the 0b-count identity refined (odd starts: exact equality; even starts: +1 — which explains 7,997,861 vs 7,997,860 in the million-digit benchmark); Theorem 8 got exact drop thresholds and the direct-testing clause |
+| 21 | ADDENDUM_8 (EN+RU) | §6.1 marked as covering only the 6k+5 half; the mirror family for 6k+1 documented (as above) |
+| 22 | README (EN+RU) | "Practical Applications" section marked speculative (collision-free hashing and lossless compression of arbitrary data are impossible by pigeonhole, and not implemented); "archived as a verified research baseline" → "maintained as a corrected empirical baseline"; the closing conclusion tagged as empirical, not a proof |
+| 23 | cryptosiphon_v1_en/ru.py, simulator_4habr.py, avalanche_test.py.py | honest banners added: educational reversible permutation whose "key" is the parity log (deterministic function of the plaintext — no key pair, no security); avalanche_test.py.py tests a **stub** function, and its NIST-style tests use 12,800 bits (statistically insignificant; NIST requires ≥ 10⁶) |
+| 24 | simulator_lyapunov_ru.py, simulator_convergence_ru.py | RU twins of the corrected simulators brought in line (honest failure reporting with classes 30/62 mod 64; confluence counted through {20,10,5}) |
+
 ### D. What was checked and is correct (kept)
 
 * Benchmark numbers reproduce **exactly** (independent recomputation, incl. a self-tested
@@ -60,8 +72,12 @@ with fresh code (not reusing the repository's own simulators). Verified statemen
 * README "92-digit titan" numbers (639 vs 1,317, 49.8%) — plausible and internally consistent, not independently re-verified.
 * ADDENDUM_8 §7 collision statistics (228,993 sweeps) and §8 R₁-supermartingale percentages — not re-verified.
 * ADDENDUM_9 §6 row 485/306 — not re-verified.
-* Hub-16: 99.96% (independent) vs 99.99% (doc) — minor discrepancy left as-is.
-* RU mirrors of corrected EN addenda (AVALANCHE_RU, LYAPUNOV_RU, CONVERGENCE_RU, PART2_RU, PART5_RU, PART7_RU) — pending; the RU README is already patched.
+* ~~RU mirrors~~ — **done in v3.2**: PART2_RU, PART5_RU, PART6_RU (99.99% → 99.96%), PART7_RU
+  (including the same matrix fix), THEORY_ERGODICITY_PART3_RU, AVALANCHE_RU, LYAPUNOV_RU,
+  CONVERGENCE_RU, WHITE_PAPER_RU; honest scope notes added to PART4/8/9 and ADDENDUM_LOOPS in
+  both languages; the proved lemmas are collected with full proofs in THEOREMS.md; the
+  corrected sieve verified to miss zero long-stopping-time odd numbers ≤ 2·10⁵ (11,036
+  checked) and to contain all record holders ≤ 2·10⁶.
 
 ### F. Honest bottom line
 

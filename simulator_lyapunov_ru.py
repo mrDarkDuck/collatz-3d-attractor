@@ -2,8 +2,11 @@
 """
 Проект: collatz-3d-attractor (Аддендум: Функция Ляпунова)
 Автор: Кирилл Максимов (GitHub: @mrDarkDuck)
-Описание: Скрипт верификации функции Ляпунова V(n) = log2(n) для макро-шагов
-          Синего Капкана. Доказывает строгое монотонное убывание энергии.
+Описание: Скрипт измеряет, для каких чисел 0b выход на зелёный каркас 0a лежит
+          ниже точки входа. v3.2, честная отчётность: строгое неравенство верно
+          для семейства глубины 1 (8m+2), но НАРУШАЕТСЯ примерно у 9.7% чисел 0b
+          (глубина >= 2), то есть V(n) = log2(n) — статистический дрейф, а не
+          пошаговая функция Ляпунова.
 """
 
 import math
@@ -14,6 +17,7 @@ def verify_lyapunov_energy(max_n):
     
     count_verified = 0
     total_0b = 0
+    fails = []
     
     for n in range(2, max_n + 1, 2):
         if n % 4 != 2:
@@ -38,20 +42,28 @@ def verify_lyapunov_energy(max_n):
         
         if is_strictly_less:
             count_verified += 1
+        else:
+            fails.append((n, current))
             
         # Выводим первые 15 примеров для визуальной проверки
         if total_0b <= 15:
             status = "ВЕРНО (Сжатие)" if is_strictly_less else "СБОЙ"
             print(f"{n:<14d} | {v_start:<10.4f} | {current:<14d} | {v_end:<10.4f} | {status:<15}")
             
-    return total_0b, count_verified
+    return total_0b, count_verified, fails
 
 if __name__ == "__main__":
     LIMIT = 100000
-    print(f"=== ВЕРИФИКАЦИЯ ФУНКЦИИ ЛЯПУНОВА ДЛЯ СИНЕГО ТОРНАДО ===\n")
-    total, verified = verify_lyapunov_energy(LIMIT)
+    print(f"=== ВЕРИФИКАЦИЯ ФУНКЦИИ ЛЯПУНОВА ДЛЯ СИНЕГО ТОРНАДО (v3.2, честно) ===\n")
+    total, verified, fails = verify_lyapunov_energy(LIMIT)
     
     print("\n" + "="*50)
     print(f"Всего проверено синих циклов (0b): {total}")
-    print(f"Строгое убывание энергии подтверждено: {verified} раз ({(verified/total)*100:.2f}%)")
-    print("Теорема Ляпунова полностью доказана для макро-аттрактора.")
+    print(f"Выход ниже входа (V убывает)      : {verified} ({(verified/total)*100:.2f}%)")
+    print(f"Выход ВЫШЕ входа (V растёт)       : {total - verified} ({(total - verified)/total*100:.2f}%)")
+    if fails:
+        print(f"Первые нарушения (n -> выход)     : {fails[:8]}")
+        print(f"Классы нарушений mod 64           : {sorted({n % 64 for n, _ in fails})}")
+    print("\nВывод (v3.2): строгое неравенство верно для семейства глубины 1 (8m+2),")
+    print("но НЕ для всех чисел 0b: макро-шаги глубины >= 2 могут заканчиваться выше входа.")
+    print("log2(n) — статистический дрейф, а не пошаговая функция Ляпунова.")

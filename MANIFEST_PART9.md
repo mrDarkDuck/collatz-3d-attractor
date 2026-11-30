@@ -1,5 +1,7 @@
 # 📓 MANIFEST: PART 9 — Sign Calibration, Mirror Attractors, and Applied Cryptography
 
+> **v3.2 note:** speculative applied section. The claims of a "collision-free hash" with "strictly zero collision probability" and of asymmetric encryption are **unsupported** — the cipher is an educational reversible permutation whose "key" is the parity-step log (see CORRECTIONS_v3.2.md).
+
 ## 1. Introduction and Practical Application
 This document transitions the theoretical framework of `collatz-3d-attractor v3.0.0` from pure number theory into the domain of applied cryptography, data compression algorithms, and collision-free hash function engineering. Utilizing CP-symmetry (sign calibration), we introduce the concept of end-to-end spatial information encipherment.
 

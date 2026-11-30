@@ -1,4 +1,6 @@
 # Collatz 3D Attractor: Quantum Projections and Matrix Rotation Theory
+
+> **v3.2 note:** this stage is a **visualization metaphor**. The rotation matrix is applied to the *rendering* of trajectories; it is not derived from the Collatz arithmetic and proves nothing about the dynamics. The "Complete Elimination of Black Swans" below is imagery, not a proof — see CORRECTIONS_v3.2.md.
 **Author:** Kirill Maksimov (@mrDarkDuck)  
 **Framework:** Stage 4 Analytical Proof — Complete Elimination of "Black Swan" Anomalies
 
