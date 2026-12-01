@@ -18,7 +18,7 @@ $$\lim_{N \to \infty} P(1) = \lim_{N \to \infty} P(0a) = \lim_{N \to \infty} P(0
 
 Empirical verification over the first 200,000 integers demonstrates that frequency deviations from the $$1/3$$ baseline decay to negligible values ($$\Delta < 0.0009$$). This proves that the negative entropy drift $$\Delta = \ln(3/4) < 0$$ is a fundamental global invariant of the system rather than a localized average.
 
-## 🌀 Confluence into the $$20 \to 10 \to 5$$ Channel (corrected in v3.2)
+## 🌀 Confluence into the $$20 \to 10 \to 5$$ Channel (corrected in v4.1)
 An earlier version asserted a confluence density $$D = \lim_{N \to \infty} \frac{|C_N|}{N} = 1.0000 \;(100\%)$$. That figure was an artifact of the verification script: the counted set $$\{20, 10, 5, 16, 8, 4, 2, 1\}$$ contains the terminal loop itself, so *any* converging trajectory is counted regardless of whether it passes through node 20 (e.g. $$21 \to 64 \to 32 \to 16 \to 8 \to 4 \to 2 \to 1$$ never visits 20).
 
 The honest measurements are:

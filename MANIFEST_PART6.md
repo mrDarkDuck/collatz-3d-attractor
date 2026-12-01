@@ -17,7 +17,7 @@ A tracking algorithm mapping 10,000 independent numerical rivers down the Nautil
 1. **Hub Node [20] (State 0a):** Absorbs **93.86%** of all independent trajectories.
 2. **Hub Node [10] (State 0b):** Absorbs **94.00%** of all independent trajectories.
 3. **Hub Node [5] (State 1):** Absorbs **94.00%** of all independent trajectories.
-4. **Hub Node [16] (State 0a):** Absorbs **99.96%** of all independent trajectories. *(v3.2: recomputed — below 10,000 only 1, 2, 4, 8 never visit 16; the earlier 99.99% did not reproduce.)*
+4. **Hub Node [16] (State 0a):** Absorbs **99.96%** of all independent trajectories. *(v4.1: recomputed — below 10,000 only 1, 2, 4, 8 never visit 16; the earlier 99.99% did not reproduce.)*
 
 ```text
   [ 10,000 Chaotic Input Streams ] (Infinite multi-dimensional tree branches)
@@ -45,11 +45,11 @@ Decomposing our primary Pivot Points into their 2-adic binary masks reveals an e
 * **Node 10:**  `1010_2`
 * **Node 20:**  `10100_2`
 
-Nodes 20, 10 and 5 are not arbitrary milestones: they are links of the terminal cycle's predecessor chain (20 → 10 → 5 → 16 → …). *(v3.2: the earlier phrase "attracting fixed points in the p-adic topology" was a metaphor — no p-adic attraction is proved for the Collatz automaton; what is measured is that ≈ 93.9% of trajectories below 10,000 pass through node 20.)* 
+Nodes 20, 10 and 5 are not arbitrary milestones: they are links of the terminal cycle's predecessor chain (20 → 10 → 5 → 16 → …). *(v4.1: the earlier phrase "attracting fixed points in the p-adic topology" was a metaphor — no p-adic attraction is proved for the Collatz automaton; what is measured is that ≈ 93.9% of trajectories below 10,000 pass through node 20.)* 
 
 As the Binary Bit Blender destroys Shannon information entropy at a flat rate of $$0.13835$$ bits per step (Stage 5), the binary string of any giant "Monster Number" is mathematically shaved down. In the $$\mathbb{Z}_2$$ metric, this loss of informational volume forces a deterministic gravitational drift directly into the neighborhood of the `10100_2` (Node 20) attractor. 
 
-The Topological Highway is a strong empirical hub. *(v3.2: "the network has only one global drain … total collapse of all infinities" is an unproved statement — it is equivalent to the conjecture itself; see CORRECTIONS_v3.2.md.)*
+The Topological Highway is a strong empirical hub. *(v4.1: "the network has only one global drain … total collapse of all infinities" is an unproved statement — it is equivalent to the conjecture itself; see CORRECTIONS_v4.1.md.)*
 <script>
 MathJax = {
   tex: {

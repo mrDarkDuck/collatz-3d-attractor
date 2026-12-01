@@ -14,7 +14,7 @@ $$3x + 1 = (2x + x) + 1 = (x \ll 1) + x + 1$$
 
 Shifting $x$ left by 1 bit ($x \ll 1$) guarantees that the least significant bit (LSB) of $$2x$$ is always `0`. Adding it to the original odd number $$x$$(whose LSB is always `1`) forces the temporary result to end in `1`. The addition of the final `+ 1` triggers a **bit carry wave** that sweeps from right to left (from lower to higher bits).
 
-### The Chaos Collapse Mechanism (corrected in v3.2):
+### The Chaos Collapse Mechanism (corrected in v4.1):
 **[Correction]** An earlier version claimed that $k$ trailing ones produce *at least $k+1$ trailing zeros* in $3x+1$. That is false — counterexamples: $x=7 \to 22$, $x=127 \to 382$ (exactly one trailing zero each). The exact mechanics are:
 
 1. For $k \ge 2$ trailing ones ($x \equiv 2^k - 1 \pmod{2^k}$), write $x + 1 = 2^k m$ with $m$ odd. Then $3x + 1 = 3 \cdot 2^k m - 2 = 2\,(3 \cdot 2^{k-1} m - 1)$, and the parenthesized factor is **odd**, so $3x+1$ has **exactly one** trailing zero. (Only for $k = 1$ can the zero-run be longer, which is the classical "zebra" collapse $x = \frac{4^n-1}{3} \to 2^{2n}$.)

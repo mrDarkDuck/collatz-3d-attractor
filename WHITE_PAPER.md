@@ -40,7 +40,7 @@ To verify how this geometry performs at scale, we conducted a rigorous benchmark
 The integer endured 25,135 steps before achieving absolute dissipation. Crucially, the law of large numbers exposed a flawless steady-state balance. On macroscopic distances, the operational density of our three grammar states stabilizes into a perfect 1:1:1 symmetry (exactly ~33.3% each).
 
 Leveraging this symmetry, we derived the analytical Global Contraction Equation of the attractor:
-\\( R(z)=R_{0}\cdot \left(\sqrt[3]{\tfrac{3}{4}}\right)^{z}=R_{0}\cdot (0.9086)^{z} \\) *(v3.2: the earlier form $(\sqrt[3]{4})^z \approx 1.587^z$ was a typo contradicting the derivation below)*
+\\( R(z)=R_{0}\cdot \left(\sqrt[3]{\tfrac{3}{4}}\right)^{z}=R_{0}\cdot (0.9086)^{z} \\) *(v4.1: the earlier form $(\sqrt[3]{4})^z \approx 1.587^z$ was a typo contradicting the derivation below)*
 
 The scaling factor of 0.9086—the Maksimov Constant—represents the fundamental damping rate of chaos. Within the logarithmic coordinates of the Nautilus Shell, it operates as a Banach contraction mapping: on every single step, the trajectory radius of any integer shrinks by 9.14%, relentlessly pulling the volume down into the core.
 
@@ -53,7 +53,7 @@ Skeptics might object: "Sure, standard integers compress. But what if a hyper-en
 To answer this, we translated our spatial metrics into the language of Claude Shannon's Information Theory. Every giant number is an informational container holding a finite quantity of binary entropy: B = log₂(n) bits. Since one standard micro-cycle multiplies the value by an average factor of ¾ every 3 steps, we computed the flat rate of data destruction:
 ΔB_z ≈ -0.13835 bits/step
 
-The Informational Verdict: On average, each discrete iteration consumes 0.13835 bits of structural information — the 3/4 drift restated in Shannon terms. The binary "fuel" of any finite number is finite, and the *mean* lifespan under the drift model is $\approx 7.23 \log_2(n)$ steps. For the 1,000-digit Titan this predicts roughly 24,000 steps; the empirical simulation took 25,135 — 4.7% above the mean, i.e. ordinary fluctuation around the drift. *(v3.2 correction: this is a statistical prediction, not a hard bound — the earlier text called it a "maximum survival horizon" that the Titan in fact exceeded.)*
+The Informational Verdict: On average, each discrete iteration consumes 0.13835 bits of structural information — the 3/4 drift restated in Shannon terms. The binary "fuel" of any finite number is finite, and the *mean* lifespan under the drift model is $\approx 7.23 \log_2(n)$ steps. For the 1,000-digit Titan this predicts roughly 24,000 steps; the empirical simulation took 25,135 — 4.7% above the mean, i.e. ordinary fluctuation around the drift. *(v4.1 correction: this is a statistical prediction, not a hard bound — the earlier text called it a "maximum survival horizon" that the Titan in fact exceeded.)*
 
 ---
 
@@ -65,7 +65,7 @@ Why does data burn so consistently? To understand the underlying mechanism, we f
 
 To proceed, the system must break the perspective alignment. The 3n+1 operator scales the structure and forces exactly one unit cube onto the perpendicular axis of translation height.
 
-This is where we locate the prime stabilizer of the entire conjecture. The humble "+1" operates as a Topological Avalanche Wedge driven into the number’s binary DNA. The resulting binary carry-wave systematically scrambles the low-order bit configurations. Combined with the 137.5° irrational Golden Twist, the number cannot re-engineer its hidden alignment. The parity schedule of the first $k$ compressed steps is fully decided by $n \bmod 2^{\lceil k\log_2 3\rceil + 1}$, so any engineered low-bit alignment is re-randomized within a few steps — however, no uniform capture horizon is known: e.g. 27 needs 37 compressed steps merely to drop below its start. *(v3.2 correction: the earlier "capped at 8 steps" claim is retracted.)*
+This is where we locate the prime stabilizer of the entire conjecture. The humble "+1" operates as a Topological Avalanche Wedge driven into the number’s binary DNA. The resulting binary carry-wave systematically scrambles the low-order bit configurations. Combined with the 137.5° irrational Golden Twist, the number cannot re-engineer its hidden alignment. The parity schedule of the first $k$ compressed steps is fully decided by $n \bmod 2^{\lceil k\log_2 3\rceil + 1}$, so any engineered low-bit alignment is re-randomized within a few steps — however, no uniform capture horizon is known: e.g. 27 needs 37 compressed steps merely to drop below its start. *(v4.1 correction: the earlier "capped at 8 steps" claim is retracted.)*
 
 ---
 
@@ -110,7 +110,7 @@ The asymptotic distribution of these subsets follows a geometric progression wit
 To eliminate hypothetical "Black Swans" (infinitely ascending anomalous numbers), the bitwise dynamics of the $$3x+1$$ operation are mathematically formulated as:
 $$3x + 1 = (x \ll 1) + x + 1$$
 
-The shift $$x \ll 1$$ guarantees the evenness of the intermediate term. The final addition of `+ 1` triggers a bit carry wave sweeping from right to left. If the chaotic tail of an odd number $$x$$ contains a block of $$k \ge 2$$ ones, then $$3x+1$$ ends in **exactly one** zero (the earlier claim of "at least $k+1$ zeros" is false — e.g. $7 \to 22$, $127 \to 382$); the "burning" of the ones-block happens over the *sequence* of compressed cycles, one trailing one per ascent step (see Addendum VII §4.1). *(v3.2 correction.)*
+The shift $$x \ll 1$$ guarantees the evenness of the intermediate term. The final addition of `+ 1` triggers a bit carry wave sweeping from right to left. If the chaotic tail of an odd number $$x$$ contains a block of $$k \ge 2$$ ones, then $$3x+1$$ ends in **exactly one** zero (the earlier claim of "at least $k+1$ zeros" is false — e.g. $7 \to 22$, $127 \to 382$); the "burning" of the ones-block happens over the *sequence* of compressed cycles, one trailing one per ascent step (see Addendum VII §4.1). *(v4.1 correction.)*
 
 The bitwise avalanche forcefully prints an ordered even structure into the lower bits, driving the trajectory down via the $$0a$$ framework. Exceptional trajectories cannot physically form due to the discrete laws of binary addition.
 
@@ -131,7 +131,7 @@ This operator establishes a strict isomorphism: the spatial coordinates of the N
 To eliminate critiques regarding the potential locality of the $$1:1:1$$ frequency distribution and the $$20 \to 10 \to 5$$ main pipeline, the system's dynamics are evaluated via the asymptotic Haar measure on the compact group of 2-adic integers $$\mathbb{Z}_2$$. The perfect symmetry of odd steps yielding either super-even $$0a$$ or semi-even $$0b$$ configurations across the infinite set strictly enforces a unique stationary distribution:
 $$\lim_{N \to \infty} P(1) = \lim_{N \to \infty} P(0a) = \lim_{N \to \infty} P(0b) = \frac{1}{3}$$
 
-Frequency fluctuations decay according to the Law of Large Numbers ($$\Delta < 0.0009$$ over macro scales), consistent with the negative entropy drift $$\Delta = \ln(3/4) < 0$$ of the statistical model. Empirically, **93.86%** of numbers below 10,000 (93.7% below 200,000) pass through the core $$20 \to 10 \to 5$$ intersection; the earlier claim of a confluence density $$D = 1.0000$$ was an artifact of counting the terminal loop {1, 2, 4, 8, 16} itself as "the channel" and is retracted. *(v3.2: $$D = 1$$ would be equivalent to the conjecture itself and is not proven — the pipeline is a measured hub, not a proven global sink.)*
+Frequency fluctuations decay according to the Law of Large Numbers ($$\Delta < 0.0009$$ over macro scales), consistent with the negative entropy drift $$\Delta = \ln(3/4) < 0$$ of the statistical model. Empirically, **93.86%** of numbers below 10,000 (93.7% below 200,000) pass through the core $$20 \to 10 \to 5$$ intersection; the earlier claim of a confluence density $$D = 1.0000$$ was an artifact of counting the terminal loop {1, 2, 4, 8, 16} itself as "the channel" and is retracted. *(v4.1: $$D = 1$$ would be equivalent to the conjecture itself and is not proven — the pipeline is a measured hub, not a proven global sink.)*
 
 ### 5. Algebraic Bitwise Irreversibility and the Exclusion of Hidden Loops
 To disprove the potential existence of isolated non-trivial integer loops at extreme numerical scales, the analysis drops to the micro-algebraic layer of trailing bit masks. The odd operator $$3x+1 = (x \ll 1) + x + 1$$ is mathematically established as a strictly non-reversible dissipative operator.
@@ -144,7 +144,7 @@ To ground the attractor’s physics-based terminology ("energy", "vortex compres
 
 \\( V(n_{\text{output}}) = \log_2(3m+1) \lt \log_2(8m+2) = V(n_{\text{input}}) \quad \forall m \ge 1 \\)
 
-The inequality is proven for the depth-1 family ($8m+2$: exit $3m+1$ < entry $8m+2$). For deeper immersions it **fails** — counterexample $62 \to 121$ (about 9.67% of $0b$ numbers below $10^5$ end their first green framework above the entry point) — so $V(n) = \log_2(n)$ is not a per-step Lyapunov function, and the negative drift remains a statistical property. *(v3.2 correction: the earlier claim of a strict inequality for all immersion depths is retracted.)*
+The inequality is proven for the depth-1 family ($8m+2$: exit $3m+1$ < entry $8m+2$). For deeper immersions it **fails** — counterexample $62 \to 121$ (about 9.67% of $0b$ numbers below $10^5$ end their first green framework above the entry point) — so $V(n) = \log_2(n)$ is not a per-step Lyapunov function, and the negative drift remains a statistical property. *(v4.1 correction: the earlier claim of a strict inequality for all immersion depths is retracted.)*
 
 *Full empirical verification of these principles is available via the autonomous verification scripts (simulator_blue_trap_en.py, simulator_bit_avalanche_en.py, simulator_isomorphism_en.py, simulator_convergence_en.py, simulator_loop_lock_en.py, and simulator_lyapunov_en.py) in the repository root.*
 

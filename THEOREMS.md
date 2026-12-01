@@ -1,8 +1,8 @@
-# 📐 THEOREMS — Proved Lemmas of the Project (v3.2)
+# 📐 THEOREMS — Proved Lemmas of the Project (v4.1)
 
 This file collects the statements of the project that are **actually proved**, with full
 self-contained proofs. Everything else in the repository should be read as *empirical model*
-or *visualization* (see [CORRECTIONS_v3.2.md](CORRECTIONS_v3.2.md) for what was retracted).
+or *visualization* (see [CORRECTIONS_v4.1.md](CORRECTIONS_v4.1.md) for what was retracted).
 Notation: ν₂(x) is the 2-adic valuation (the largest e with 2^e | x); the *compressed*
 (odd-to-odd) map is T(x) = (3x+1)/2^ν for odd x; a *blue loop* is one pass 0b → 1 → (0a or 0b).
 
@@ -105,7 +105,7 @@ x₀ + 1 = 3·2^{L+1}, and after L ascents N_L = (3/2)^L·N₀ = 2·3^{L+1}, so 
 the collapse is x_peak = 2·3^{L+1} − 1 (in general x₀ + 1 ↦ 3^{L+1}·(x₀+1)/2^L): the bases 2 and 3
 are exchanged. ∎
 
-**Remark (the other half — complete classification, v3.2).** The corridor formula covers the
+**Remark (the other half — complete classification, v4.1).** The corridor formula covers the
 class 6k+5 only. The odd numbers x ≡ 1 (mod 3) form a second, mirror family: with L as above,
 
 $$x \equiv 2^{L+1}\,u_0 - 1 \pmod{3\cdot 2^{L+2}}, \qquad u_0 = 1 \text{ if } L \text{ is even},\; u_0 = 5 \text{ if } L \text{ is odd},$$
@@ -126,7 +126,7 @@ super-even framework equals 3m+1, and 3m+1 < 8m+2 for all m ≥ 1.
 on 0a (depth 1 because n ≡ 2 mod 8, Theorem 2), and the framework division yields 3m+1. Since
 8m+2 − (3m+1) = 5m+1 > 0, the inequality is strict. ∎
 
-**Honest caveat (v3.2).** For depth d ≥ 2 the analogous inequality is **false**: e.g.
+**Honest caveat (v4.1).** For depth d ≥ 2 the analogous inequality is **false**: e.g.
 62 → 31 → 94 → 47 → … → 121 with 121 > 62 (all failures lie in classes 30, 62 mod 64; about
 9.67% of 0b numbers below 10⁵). So log₂n is *not* a per-step Lyapunov function for the full
 system; only the average drift log₂3 − 2 ≈ −0.415 bits per compressed cycle is established.

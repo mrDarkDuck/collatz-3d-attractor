@@ -8,9 +8,9 @@
 In previous stages of the **Collatz 3D Attractor** project, numerical simulations of massive integers (including a 1,000-digit Titan) consistently demonstrated a scale-invariant phenomenon: the trajectory state densities for odd steps (`1`), super-even steps (`0a`), and semi-even steps (`0b`) converge asymptotically to a strict **1:1:1 symmetry**. 
 
 From this empirical invariance, the fundamental contractive equation was derived:
-\\(  R(z) = R_0 \cdot \left( \sqrt[3]{\frac{3}{4}} \right)^z \\) *(corrected in v3.2 — the earlier square root gives 0.866, not 0.9086)*
+\\(  R(z) = R_0 \cdot \left( \sqrt[3]{\frac{3}{4}} \right)^z \\) *(corrected in v4.1 — the earlier square root gives 0.866, not 0.9086)*
 
-This document formalizes the **Modular Uniformity Theorem**. By modeling the \\(  3n+1 \\) operator as a discrete-time Markov chain over \\( p \\)-adic residue classes, we show that the \\( 1:1:1 \\) distribution is the unique stationary state of the *residue-class process*. **(v3.2 scope note:** this is a statement about the statistical model, not a proof of convergence for every individual trajectory — see §4.**)**
+This document formalizes the **Modular Uniformity Theorem**. By modeling the \\(  3n+1 \\) operator as a discrete-time Markov chain over \\( p \\)-adic residue classes, we show that the \\( 1:1:1 \\) distribution is the unique stationary state of the *residue-class process*. **(v4.1 scope note:** this is a statement about the statistical model, not a proof of convergence for every individual trajectory — see §4.**)**
 
 ---
 
@@ -50,7 +50,7 @@ Compiling these deterministic algebraic rules yields the transitional probabilit
 
 \\(  \mathbf{P} = \begin{pmatrix}  P(1 \to 1) & P(1 \to 0a) & P(1 \to 0b) \\ P(0a \to 1) & P(0a \to 0a) & P(0a \to 0b) \\ P(0b \to 1) & P(0b \to 0a) & P(0b \to 0b) \end{pmatrix} = \begin{pmatrix}  0 & 0.5 & 0.5 \\ 0 & 0.5 & 0.5 \\ 1.0 & 0 & 0  \end{pmatrix} \\)
 
-*(Corrected in v3.2: the row $$P(0a \to \cdot)$$ was printed as $$(0.5, 0.5, 0)$$, contradicting §3.2 itself — a super-even number $$4k$$ halves to $$2k$$, which is **always even**, never odd. The stationary vector of the printed matrix is $$(2/5,\,2/5,\,1/5)$$, not $$1{:}1{:}1$$; the corrected matrix yields exactly $$1/3, 1/3, 1/3$$.)*
+*(Corrected in v4.1: the row $$P(0a \to \cdot)$$ was printed as $$(0.5, 0.5, 0)$$, contradicting §3.2 itself — a super-even number $$4k$$ halves to $$2k$$, which is **always even**, never odd. The stationary vector of the printed matrix is $$(2/5,\,2/5,\,1/5)$$, not $$1{:}1{:}1$$; the corrected matrix yields exactly $$1/3, 1/3, 1/3$$.)*
 
 ```text
        ┌─────────── [ 0a ] ───────────┐
@@ -75,14 +75,14 @@ $$\begin{cases}
 The normalization condition then gives $$3\pi_1 = 1$$:
 $$\pi_1 = \pi_{0a} = \pi_{0b} = \frac{1}{3} \approx 33.33\%$$
 
-*(v3.2: the earlier text derived $$\pi_1 = 0.40$$ from an inconsistent matrix and then overrode it with a "correction note"; with the corrected matrix the $$1{:}1{:}1$$ result follows directly, no patch needed.)*
+*(v4.1: the earlier text derived $$\pi_1 = 0.40$$ from an inconsistent matrix and then overrode it with a "correction note"; with the corrected matrix the $$1{:}1{:}1$$ result follows directly, no patch needed.)*
 
-**Scope of this result (v3.2).** What is proven: the residue-class Markov chain — the statistical model of §3 — has a unique stationary distribution $1{:}1{:}1$, and empirical trajectories converge to it (measured: $33.28\% / 33.46\% / 33.26\%$ along 200 independent 3,000-step walks on 300-bit odd seeds). What is **not** proven here: convergence of every individual trajectory. The same stationary analysis applies verbatim to the mirror system $3n-1$, which possesses a non-trivial cycle ($5 \to 14 \to 7 \to 20 \to 10 \to 5$) — statistical balance is compatible with hidden cycles, so excluding them requires separate arguments (see ADDENDUM_LOOPS).
+**Scope of this result (v4.1).** What is proven: the residue-class Markov chain — the statistical model of §3 — has a unique stationary distribution $1{:}1{:}1$, and empirical trajectories converge to it (measured: $33.28\% / 33.46\% / 33.26\%$ along 200 independent 3,000-step walks on 300-bit odd seeds). What is **not** proven here: convergence of every individual trajectory. The same stationary analysis applies verbatim to the mirror system $3n-1$, which possesses a non-trivial cycle ($5 \to 14 \to 7 \to 20 \to 10 \to 5$) — statistical balance is compatible with hidden cycles, so excluding them requires separate arguments (see ADDENDUM_LOOPS).
 
 ## 5. Conclusion
 Because the (corrected) Markov chain is irreducible and aperiodic, the *statistical model* converges to the unique stationary state $$1{:}1{:}1$$ regardless of the initial residue class. Under this model the net radius compression of $$25\%$$ per micro-cycle ($$\mathbf{0.9086}$$ per step) is the average drift of the system — an excellent empirical predictor (e.g. the 1,000-digit Titan: predicted mean $\approx 24{,}000$ steps vs. actual $25{,}135$), but an *average law*, not a per-step guarantee.
 
-**(v3.2)** The earlier text claimed this proves "long-range divergence is impossible" and that any anomalous trajectory is "rescued within 8 iterations". Neither follows from the chain: no uniform rescue horizon is known (e.g. $27$ needs 37 compressed steps merely to drop below its start), and ruling out divergent trajectories or hidden cycles is precisely the open part of the Collatz problem.
+**(v4.1)** The earlier text claimed this proves "long-range divergence is impossible" and that any anomalous trajectory is "rescued within 8 iterations". Neither follows from the chain: no uniform rescue horizon is known (e.g. $27$ needs 37 compressed steps merely to drop below its start), and ruling out divergent trajectories or hidden cycles is precisely the open part of the Collatz problem.
 <script>
 MathJax = {
   tex: {
