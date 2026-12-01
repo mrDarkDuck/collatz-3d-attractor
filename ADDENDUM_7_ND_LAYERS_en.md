@@ -112,7 +112,7 @@ Extended verification on $3,000$-bit integers confirms the stability of the bit 
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Random in $12m+11$** | $2999$ | $3000$ | **$+1$ layer** | $7,109$ | $2.0063$ | **$100\%$** ($1773/1773$) |
 | **Clustered "Super-Rocket" ($90\%$ ones: `1111111110`)** | $2999$ | $3006$ | **$+7$ layers** | $7,170$ | $2.0033$ | **$100\%$** ($1754/1754$) |
-| **Pure Mersenne $2^{3000} - 1$ ($100\%$ ones)** | $2999$ | $4754$ | **$+1755$ layers** | $15,563$ *(corrected in v3.2; the earlier $21,673$ did not reproduce)* | $1.7777$ *(earlier $1.7234$)* | **$100\%$** ($5125/5125$) |
+| **Pure Mersenne $2^{3000} - 1$ ($100\%$ ones)** | $2999$ | $4754$ | **$+1755$ layers** | $15,563$ *(corrected in v4.1; the earlier $21,673$ did not reproduce)* | $1.7777$ *(earlier $1.7234$)* | **$100\%$** ($5125/5125$) |
 
 Even when artificially packed to $90\%$ Hamming weight, periodic separating zeros cap the ascent at just $+7$ layers before the bit thermostat restores the equilibrium drift ($\bar{\nu} \approx 2.0033$). The pure Mersenne integer $2^{3000} - 1$ peaks at layer $k = 4754$ ($\approx 10^{1431}$), matching the theoretical limit $3000 \cdot (\log_2 3 - 1) \approx 1754.89$ to the nearest integer, while all $8,652$ local maxima across the three trajectories fall strictly within residue class $2 \pmod 3$.
 

@@ -107,7 +107,7 @@ $$\sum_{L=0}^{\infty} \frac{1}{3 \cdot 2^{L+2}} = \frac{1}{12} + \frac{1}{24} + 
 
 Hence, finite ascent streaks $L \in [0, \infty)$ exhaust the entire measure of residue class $2 \pmod 3$, leaving zero asymptotic density for unbounded monotonic growth.
 
-*(v3.2 precision note: the progression $n_L(m)$ describes the odd numbers **≡ 2 (mod 3)** — the $6k+5$ half. The odd numbers ≡ 1 (mod 3) form a second, mirror family with the same ascent lengths: $x \equiv 2^{L+1} u_0 - 1 \pmod{3\cdot 2^{L+2}}$ with $u_0 = 1$ for even $L$ and $u_0 = 5$ for odd $L$ (classes 1 mod 12, 19 mod 24, 7 mod 48, 79 mod 96, …; e.g. $7 \to 11 \to 17 \to 13$ has $L = 2$ but is not in $48m+23$). Both families were verified on all odd $3 \nmid x \le 4\cdot10^5$ with zero exceptions; together they exhaust all odd numbers not divisible by 3. See THEOREMS.md, Theorem 4.)*
+*(v4.1 precision note: the progression $n_L(m)$ describes the odd numbers **≡ 2 (mod 3)** — the $6k+5$ half. The odd numbers ≡ 1 (mod 3) form a second, mirror family with the same ascent lengths: $x \equiv 2^{L+1} u_0 - 1 \pmod{3\cdot 2^{L+2}}$ with $u_0 = 1$ for even $L$ and $u_0 = 5$ for odd $L$ (classes 1 mod 12, 19 mod 24, 7 mod 48, 79 mod 96, …; e.g. $7 \to 11 \to 17 \to 13$ has $L = 2$ but is not in $48m+23$). Both families were verified on all odd $3 \nmid x \le 4\cdot10^5$ with zero exceptions; together they exhaust all odd numbers not divisible by 3. See THEOREMS.md, Theorem 4.)*
 
 ### 6.2. Bridge Between the 2-Adic and 3-Adic Models
 

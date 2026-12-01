@@ -1,0 +1,21 @@
+{
+  "title": "Collatz 3D Attractor: 3D Attractor & Ternary Logic Model (Corrected Edition)",
+  "creators": [
+    {
+      "name": "Maksimov, Kirill",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "Corrected edition (v4.1.0) of the Collatz 3D Attractor empirical project, published after an independent audit: several strong claims of v3.x-v4.0 were retracted or reworded (full bilingual changelog with counterexamples in CORRECTIONS_v4.1.md), and the correct mini-theorems are collected with full proofs in THEOREMS.md. The project is an empirical statistical drift model plus a 3D visualization - it does not prove the Collatz conjecture; the benchmarks (including the million-digit run, 23,996,096 steps) reproduce exactly. Strongest rigorous result to date: T. Tao (2019).",
+  "access_right": "open",
+  "license": "mit",
+  "upload_type": "software",
+  "version": "4.1.0",
+  "keywords": [
+    "Collatz conjecture",
+    "3n+1 problem",
+    "2-adic analysis",
+    "dynamical systems",
+    "scientific visualization"
+  ]
+}

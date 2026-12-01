@@ -57,7 +57,7 @@ Where:
 This information-theoretic bound provides an absolute architectural barrier that no "Super-Dense Monster Number" can breach:
 
 1. **The Law of Irreversible Scavenging:** Every execution of the $$3n+1$$ bit blender strips the number of its binary structural memory. The $$+1$$ carry-wave operates as an entropy scrambler, systematically eroding the number’s pre-engineered bit sequence at a flat rate of $$0.13835$$ bits per step.
-2. **The Mean Lifespan Prediction ($$z_{mean}$$)** **[corrected in v3.2 — previously labeled an "absolute limit", which it is not]**: under the 3/4-drift model the *expected* trajectory length is
+2. **The Mean Lifespan Prediction ($$z_{mean}$$)** **[corrected in v4.1 — previously labeled an "absolute limit", which it is not]**: under the 3/4-drift model the *expected* trajectory length is
    $$z_{mean} = \frac{B_0}{0.13835} \approx 7.23 \cdot B_0 \text{ steps}$$
    This is a statistical expectation, not a hard ceiling: trajectories fluctuate around it, and no deterministic bound of this form is known.
    

@@ -33,7 +33,7 @@ Because this matrix is irreducible and globally ergodic, it operates as a univer
 ## 3. Lane Capture by the p-adic Attractor
 Because the space lacks topological partitions, any trajectory originating from an anomalous coordinate undergoes continuous phase shifting under the $$137.5^\circ$$Golden Angle rotation matrix. 
 
-**(Corrected in v3.2.)** An earlier version claimed capture by Node 20 within a fixed 8-step horizon. That is false: no uniform capture bound is known, and the champion 27 needs 37 compressed steps merely to drop below its start (111 unaccelerated steps in total). What *is* elementary: the parity schedule of the first $k$ compressed steps is fully decided by $n \bmod 2^{\lceil k \log_2 3 \rceil + 1}$, so the low-order "mask alignment" of any engineered number is re-randomized within a few steps — but the *global* capture time is unbounded as far as is known, and bounding it is part of the open problem. 
+**(Corrected in v4.1.)** An earlier version claimed capture by Node 20 within a fixed 8-step horizon. That is false: no uniform capture bound is known, and the champion 27 needs 37 compressed steps merely to drop below its start (111 unaccelerated steps in total). What *is* elementary: the parity schedule of the first $k$ compressed steps is fully decided by $n \bmod 2^{\lceil k \log_2 3 \rceil + 1}$, so the low-order "mask alignment" of any engineered number is re-randomized within a few steps — but the *global* capture time is unbounded as far as is known, and bounding it is part of the open problem. 
 
 ```text
  [ Hypothetical Isolated Pocket ] (Hidden alternative sequence trying to cycle)

@@ -19,7 +19,7 @@ $$n_{\text{output}} = \frac{3 \cdot \frac{8m+2}{2} + 1}{4} = \frac{12m+4}{4} = 3
 Comparing logarithmic potentials:
 $$V(n_{\text{output}}) = \log_2(3m+1) < \log_2(8m+2) = V(n_{\text{input}}) \quad \forall m \ge 1$$
 
-## ⚠️ Correction (v3.2): the inequality does NOT extend to all immersion depths
+## ⚠️ Correction (v4.1): the inequality does NOT extend to all immersion depths
 The previous text extended the inequality to *every* fractal immersion depth $$d$$. That generalization is false: for $$d \ge 2$$ the exit can exceed the entry. Counterexamples (verified, and reproduced by `simulator_lyapunov_en.py` itself): $$62 \to \dots \to 121$$, $$94 \to \dots \to 121$$, $$254 \to \dots \to 1093$$; the failing classes include $$n \equiv 30$$ and $$n \equiv 62 \pmod{64}$$, and for $$0b$$ numbers below $$10^5$$ about **9.67%** end their first green framework *above* the entry point.
 
 Therefore $$V(n) = \log_2(n)$$ is **not** a per-macro-step Lyapunov function for the full system, and words like "gravity" or "vortex compression" remain statistical metaphors: what holds is the *expected* negative drift per compressed cycle ($\log_2 3 - 2 \approx -0.415$ bits), a statement about averages. A genuine monotone invariant for every trajectory is not known — that is part of the open problem.

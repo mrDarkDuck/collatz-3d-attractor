@@ -3,7 +3,7 @@
 Project: collatz-3d-attractor (Addendum: Lyapunov Function)
 Author: Kirill Maksimov (GitHub: @mrDarkDuck)
 Description: Script measuring for which 0b numbers the first green-framework exit lies
-             below the entry point. v3.2, honest reporting: the strict inequality holds
+             below the entry point. v4.1, honest reporting: the strict inequality holds
              for the depth-1 family (8m+2) but FAILS for ~9.7% of 0b numbers (depth >= 2),
              so V(n) = log2(n) is a statistical drift, not a per-step Lyapunov function.
 """
@@ -50,7 +50,7 @@ def verify_lyapunov_energy(max_n):
 
 if __name__ == "__main__":
     LIMIT = 100000
-    print(f"=== LYAPUNOV ENERGY FUNCTION VERIFICATION (v3.2, honest) ===\n")
+    print(f"=== LYAPUNOV ENERGY FUNCTION VERIFICATION (v4.1, honest) ===\n")
     total, verified, fails = verify_lyapunov_energy(LIMIT)
 
     print("\n" + "="*50)
@@ -60,6 +60,6 @@ if __name__ == "__main__":
     if fails:
         print(f"First failures (n -> exit)          : {fails[:8]}")
         print(f"Failing residues mod 64             : {sorted({n % 64 for n, _ in fails})}")
-    print("\nConclusion (v3.2): the strict inequality holds for the depth-1 family (8m+2),")
+    print("\nConclusion (v4.1): the strict inequality holds for the depth-1 family (8m+2),")
     print("but NOT for all 0b numbers: depth>=2 macro-steps can end above the entry point.")
     print("log2(n) is a statistical drift, not a per-step Lyapunov function.")
